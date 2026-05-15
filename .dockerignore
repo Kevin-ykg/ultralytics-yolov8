@@ -1,0 +1,47 @@
+# ============================================
+# Docker 构建上下文排除列表
+# 避免将不必要的大文件复制到构建上下文中
+# ============================================
+
+# Git
+.git
+.github
+.gitignore
+
+# IDE
+.idea
+.vscode
+
+# 大模型文件 (默认仅保留 yolov8n-seg.pt，需要其他模型时修改此处)
+yolov8l-seg.pt
+
+yolov8s-seg.pt
+yolov8x-seg.pt
+yolov8n.pt
+
+best_seg_n.pt
+best_seg_s.pt
+*.onnx
+
+# 训练输出
+runs/
+
+# 数据集
+datasets/
+
+# 文档
+docs/
+*.md
+
+# 测试
+tests/
+
+# 旧脚本备份
+demo_predict_train_befor_docker.py
+
+# 其他
+examples/
+*.egg-info
+__pycache__
+*.pyc
+.pre-commit-config.yaml
