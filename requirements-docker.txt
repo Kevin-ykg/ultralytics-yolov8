@@ -28,7 +28,7 @@ thop>=0.1.1              # 模型 FLOPs 计算
 hub-sdk>=0.0.2           # Ultralytics HUB SDK
 
 # ----- FastAPI 推理服务依赖 -----
-fastapi>=0.100.0         # Web 框架：定义 REST API 端点，自动生成 Swagger 文档
+fastapi>=0.128.8         # Web 框架：定义 REST API 端点，自动生成 Swagger 文档
 uvicorn[standard]>=0.20.0  # ASGI 服务器：运行 FastAPI 应用，处理 HTTP 请求
                          # [standard] 包含 uvloop + httptools，性能更好
 python-multipart>=0.0.6  # 解析 multipart/form-data 请求（上传图像文件必需）
