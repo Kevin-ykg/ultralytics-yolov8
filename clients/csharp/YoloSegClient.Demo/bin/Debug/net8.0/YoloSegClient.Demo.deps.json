@@ -1,0 +1,39 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "YoloSegClient.Demo/1.0.0": {
+        "dependencies": {
+          "YoloSegClient": "1.0.0"
+        },
+        "runtime": {
+          "YoloSegClient.Demo.dll": {}
+        }
+      },
+      "YoloSegClient/1.0.0": {
+        "runtime": {
+          "YoloSegClient.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "YoloSegClient.Demo/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "YoloSegClient/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

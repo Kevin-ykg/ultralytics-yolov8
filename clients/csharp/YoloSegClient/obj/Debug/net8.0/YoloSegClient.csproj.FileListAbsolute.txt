@@ -1,0 +1,11 @@
+D:\Machine Vision Learning\深度学习\YOLO系列资料整理\ultralytics-yolov8\clients\csharp\YoloSegClient\bin\Debug\net8.0\YoloSegClient.deps.json
+D:\Machine Vision Learning\深度学习\YOLO系列资料整理\ultralytics-yolov8\clients\csharp\YoloSegClient\bin\Debug\net8.0\YoloSegClient.dll
+D:\Machine Vision Learning\深度学习\YOLO系列资料整理\ultralytics-yolov8\clients\csharp\YoloSegClient\bin\Debug\net8.0\YoloSegClient.pdb
+D:\Machine Vision Learning\深度学习\YOLO系列资料整理\ultralytics-yolov8\clients\csharp\YoloSegClient\obj\Debug\net8.0\YoloSegClient.GeneratedMSBuildEditorConfig.editorconfig
+D:\Machine Vision Learning\深度学习\YOLO系列资料整理\ultralytics-yolov8\clients\csharp\YoloSegClient\obj\Debug\net8.0\YoloSegClient.AssemblyInfoInputs.cache
+D:\Machine Vision Learning\深度学习\YOLO系列资料整理\ultralytics-yolov8\clients\csharp\YoloSegClient\obj\Debug\net8.0\YoloSegClient.AssemblyInfo.cs
+D:\Machine Vision Learning\深度学习\YOLO系列资料整理\ultralytics-yolov8\clients\csharp\YoloSegClient\obj\Debug\net8.0\YoloSegClient.csproj.CoreCompileInputs.cache
+D:\Machine Vision Learning\深度学习\YOLO系列资料整理\ultralytics-yolov8\clients\csharp\YoloSegClient\obj\Debug\net8.0\YoloSegClient.dll
+D:\Machine Vision Learning\深度学习\YOLO系列资料整理\ultralytics-yolov8\clients\csharp\YoloSegClient\obj\Debug\net8.0\refint\YoloSegClient.dll
+D:\Machine Vision Learning\深度学习\YOLO系列资料整理\ultralytics-yolov8\clients\csharp\YoloSegClient\obj\Debug\net8.0\YoloSegClient.pdb
+D:\Machine Vision Learning\深度学习\YOLO系列资料整理\ultralytics-yolov8\clients\csharp\YoloSegClient\obj\Debug\net8.0\ref\YoloSegClient.dll

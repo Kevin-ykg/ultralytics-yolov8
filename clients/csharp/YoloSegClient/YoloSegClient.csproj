@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>YoloSeg.Client</RootNamespace>
+    <AssemblyName>YoloSegClient</AssemblyName>
+    <Description>YOLOv8 实例分割推理客户端，通过 HTTP 调用 Docker 容器中的推理服务</Description>
+  </PropertyGroup>
+
+</Project>
