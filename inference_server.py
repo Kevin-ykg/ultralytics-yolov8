@@ -119,7 +119,7 @@ class HealthResponse(BaseModel):
 
 _service: Optional[YOLOSegService] = None
 
-
+#增加
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """
