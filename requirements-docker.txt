@@ -31,5 +31,5 @@ hub-sdk>=0.0.2           # Ultralytics HUB SDK
 fastapi>=0.100.0         # Web 框架：定义 REST API 端点，自动生成 Swagger 文档
 uvicorn[standard]>=0.20.0  # ASGI 服务器：运行 FastAPI 应用，处理 HTTP 请求
                          # [standard] 包含 uvloop + httptools，性能更好
-python-multipart>=0.0.6  # 解析 multipart/form-data 请求（上传图像文件必需）
+python-multipart>=0.0.20  # 解析 multipart/form-data 请求（上传图像文件必需）
                          # FastAPI 的 UploadFile 和 Form 依赖此包
