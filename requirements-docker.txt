@@ -20,7 +20,7 @@ requests>=2.23.0         # HTTP 请求库 (ultralytics 的模型下载等)
 scipy>=1.4.1             # 科学计算 (部分后处理使用)
 tqdm>=4.64.0             # 进度条显示
 matplotlib>=3.3.0        # 绘图库 (结果可视化)
-pandas>=1.1.4            # 数据处理 (训练日志等)
+pandas>=2.3.3            # 数据处理 (训练日志等)
 seaborn>=0.11.0          # 统计图表 (混淆矩阵等)
 psutil                   # 系统资源监控 (CPU/内存使用率)
 py-cpuinfo               # CPU 信息获取
