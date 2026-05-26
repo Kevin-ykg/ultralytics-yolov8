@@ -80,9 +80,11 @@ RUN python -m pip install --no-cache-dir --upgrade pip && \
 # tensorrt-lean-cu12:     精简运行时 (仅推理，不含构建器，体积更小)
 # tensorrt-dispatch-cu12: 版本分发器 (自动选择正确的 TRT 版本)
 # 注意: 这些包仅提供 TensorRT 的 Python 绑定，不含 C++ 头文件
+# 注意: 这里必须使用 NVIDIA 官方的 PyPI 索引，绝不能用国内镜像源（如阿里云），
+# 因为国内镜像源同步不及时会导致 placeholder 占位包与 NVIDIA 真实包版本不匹配，引发 SHA256 校验失败 (Downloaded wheel and sha256 don't match)。
 RUN pip install --no-cache-dir \
     tensorrt-cu12 tensorrt-lean-cu12 tensorrt-dispatch-cu12 \
-    -i https://mirrors.aliyun.com/pypi/simple/
+    --extra-index-url https://pypi.nvidia.com
 
 # 安装其余依赖 (含 FastAPI / uvicorn / OpenCV 等)
 # COPY 先复制依赖文件，再 RUN 安装 —— 这样只要 requirements-docker.txt 没变，
@@ -126,8 +128,10 @@ COPY benchmark_models.py .
 #
 # COPY ${MODEL} ./model.pt → 将宿主机的模型文件复制到容器内
 # 注意: 虽然扩展名统一为 .pt，但 YOLO_MODEL 环境变量可指向任意格式的文件
-ARG MODEL=yolov8n-seg.engine
-COPY ${MODEL} ./model.engine
+ARG MODEL=yolov8n-seg.pt
+COPY ${MODEL} ./model_src
+# 根据构建时传入模型的实际后缀名，动态创建对应的软链接，确保 ultralytics 底层能通过后缀名识别正确的模型格式
+RUN if [ "${MODEL##*.}" = "engine" ]; then ln -sf model_src model.engine; else ln -sf model_src model.pt; fi
 
 # 复制默认测试图片 (可用于容器内快速验证推理是否正常)
 COPY ultralytics/assets/bus.jpg ./test_images/bus.jpg
@@ -150,7 +154,7 @@ COPY ultralytics/assets/bus.jpg ./test_images/bus.jpg
 # YOLO_IMGSZ:  模型输入尺寸 (YOLO 内部会自动 resize)
 # SERVER_HOST: FastAPI 监听地址，0.0.0.0 表示接受所有网络接口的连接
 # SERVER_PORT: FastAPI 监听端口
-ENV YOLO_MODEL="./model.engine"
+ENV YOLO_MODEL=""
 ENV YOLO_DEVICE=""
 ENV YOLO_CONF="0.25"
 ENV YOLO_IOU="0.7"

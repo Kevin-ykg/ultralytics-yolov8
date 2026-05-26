@@ -16,3 +16,4 @@ D:\Machine Vision Learning\深度学习\YOLO系列资料整理\ultralytics-yolov
 D:\Machine Vision Learning\深度学习\YOLO系列资料整理\ultralytics-yolov8\clients\csharp\YoloSegClient.Demo\obj\Debug\net8.0\YoloSegClient.Demo.pdb
 D:\Machine Vision Learning\深度学习\YOLO系列资料整理\ultralytics-yolov8\clients\csharp\YoloSegClient.Demo\obj\Debug\net8.0\YoloSegClient.Demo.genruntimeconfig.cache
 D:\Machine Vision Learning\深度学习\YOLO系列资料整理\ultralytics-yolov8\clients\csharp\YoloSegClient.Demo\obj\Debug\net8.0\ref\YoloSegClient.Demo.dll
+D:\Machine Vision Learning\深度学习\YOLO系列资料整理\ultralytics-yolov8\clients\csharp\YoloSegClient.Demo\obj\Debug\net8.0\YoloSegClient.Demo.sourcelink.json

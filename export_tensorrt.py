@@ -28,7 +28,7 @@ ultralytics 的 model.export() 内部自动完成上述三步，用户无需手�
 
     # Docker 容器内导出 (推荐，保证环境一致)
     docker run -it --gpus all -v $(pwd):/workspace yolov8-seg-service bash
-    python export_tensorrt.py --model /workspace/best_seg_m.pt --half
+    python export_tensorrt.py --model /workspace/yolov8n-seg.pt --half
 
     # 如需动态 batch (TRT 10.x 需用 trtexec 两步法):
     # 步骤 1: 导出 ONNX
@@ -162,6 +162,8 @@ def export_model(
         imgsz=imgsz,          # 输入尺寸
         dynamic=dynamic,      # 动态 batch
         device=device,        # GPU 设备
+        workspace=2,          # 限制编译工作空间为 2GB，防止在 WSL2/容器中因显存不足 (OOM) 导致编译失败
+        verbose=True,         # 显示编译时的详细日志与报错细节
     )
 
     elapsed = time.time() - t0

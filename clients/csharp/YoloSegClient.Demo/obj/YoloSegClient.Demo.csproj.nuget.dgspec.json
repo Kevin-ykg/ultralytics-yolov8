@@ -10,15 +10,11 @@
         "projectUniqueName": "D:\\Machine Vision Learning\\深度学习\\YOLO系列资料整理\\ultralytics-yolov8\\clients\\csharp\\YoloSegClient.Demo\\YoloSegClient.Demo.csproj",
         "projectName": "YoloSegClient.Demo",
         "projectPath": "D:\\Machine Vision Learning\\深度学习\\YOLO系列资料整理\\ultralytics-yolov8\\clients\\csharp\\YoloSegClient.Demo\\YoloSegClient.Demo.csproj",
-        "packagesPath": "C:\\Users\\yangk\\.nuget\\packages\\",
+        "packagesPath": "C:\\Users\\kevin\\.nuget\\packages\\",
         "outputPath": "D:\\Machine Vision Learning\\深度学习\\YOLO系列资料整理\\ultralytics-yolov8\\clients\\csharp\\YoloSegClient.Demo\\obj\\",
         "projectStyle": "PackageReference",
-        "fallbackFolders": [
-          "D:\\software\\vs\\Shared\\NuGetPackages"
-        ],
         "configFilePaths": [
-          "C:\\Users\\yangk\\AppData\\Roaming\\NuGet\\NuGet.Config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Users\\kevin\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -30,6 +26,7 @@
         },
         "frameworks": {
           "net8.0": {
+            "framework": "net8.0",
             "targetAlias": "net8.0",
             "projectReferences": {
               "D:\\Machine Vision Learning\\深度学习\\YOLO系列资料整理\\ultralytics-yolov8\\clients\\csharp\\YoloSegClient\\YoloSegClient.csproj": {
@@ -48,10 +45,11 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "9.0.300"
+        "SdkAnalysisLevel": "10.0.300"
       },
       "frameworks": {
         "net8.0": {
+          "framework": "net8.0",
           "targetAlias": "net8.0",
           "imports": [
             "net461",
@@ -64,12 +62,30 @@
           ],
           "assetTargetFallback": true,
           "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[8.0.27, 8.0.27]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Host.win-x64",
+              "version": "[8.0.27, 8.0.27]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Ref",
+              "version": "[8.0.27, 8.0.27]"
+            },
+            {
+              "name": "Microsoft.WindowsDesktop.App.Ref",
+              "version": "[8.0.27, 8.0.27]"
+            }
+          ],
           "frameworkReferences": {
             "Microsoft.NETCore.App": {
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.300/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.300/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
@@ -79,15 +95,11 @@
         "projectUniqueName": "D:\\Machine Vision Learning\\深度学习\\YOLO系列资料整理\\ultralytics-yolov8\\clients\\csharp\\YoloSegClient\\YoloSegClient.csproj",
         "projectName": "YoloSegClient",
         "projectPath": "D:\\Machine Vision Learning\\深度学习\\YOLO系列资料整理\\ultralytics-yolov8\\clients\\csharp\\YoloSegClient\\YoloSegClient.csproj",
-        "packagesPath": "C:\\Users\\yangk\\.nuget\\packages\\",
+        "packagesPath": "C:\\Users\\kevin\\.nuget\\packages\\",
         "outputPath": "D:\\Machine Vision Learning\\深度学习\\YOLO系列资料整理\\ultralytics-yolov8\\clients\\csharp\\YoloSegClient\\obj\\",
         "projectStyle": "PackageReference",
-        "fallbackFolders": [
-          "D:\\software\\vs\\Shared\\NuGetPackages"
-        ],
         "configFilePaths": [
-          "C:\\Users\\yangk\\AppData\\Roaming\\NuGet\\NuGet.Config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Users\\kevin\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -99,6 +111,7 @@
         },
         "frameworks": {
           "net8.0": {
+            "framework": "net8.0",
             "targetAlias": "net8.0",
             "projectReferences": {}
           }
@@ -113,10 +126,11 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "9.0.300"
+        "SdkAnalysisLevel": "10.0.300"
       },
       "frameworks": {
         "net8.0": {
+          "framework": "net8.0",
           "targetAlias": "net8.0",
           "imports": [
             "net461",
@@ -129,12 +143,26 @@
           ],
           "assetTargetFallback": true,
           "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[8.0.27, 8.0.27]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Ref",
+              "version": "[8.0.27, 8.0.27]"
+            },
+            {
+              "name": "Microsoft.WindowsDesktop.App.Ref",
+              "version": "[8.0.27, 8.0.27]"
+            }
+          ],
           "frameworkReferences": {
             "Microsoft.NETCore.App": {
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.300/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.300/PortableRuntimeIdentifierGraph.json"
         }
       }
     }
