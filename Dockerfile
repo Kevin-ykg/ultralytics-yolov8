@@ -69,9 +69,11 @@ WORKDIR /app
 # --index-url: 指定 PyTorch 的 CUDA 12.4 专用索引，确保安装 GPU 版本
 # --no-cache-dir: 不缓存下载的包，减小镜像体积
 # 注意: torchvision 也一起安装，因为 tiled_inference.py 用到了 torchvision.ops.nms
-RUN pip install --no-cache-dir \
+# 使用国内上海交大 (SJTU) 镜像站加速 PyTorch 下载，防止因大文件（约 2.7GB）网络连接断开 (ProtocolError / IncompleteRead) 导致构建失败
+RUN python -m pip install --no-cache-dir --upgrade pip && \
+    python -m pip install --no-cache-dir --default-timeout=1000 \
     torch torchvision \
-    --index-url https://download.pytorch.org/whl/cu124
+    --index-url https://mirror.sjtu.edu.cn/pytorch-wheels/cu124
 
 # 安装 TensorRT Python 运行时 (用于加载和执行 .engine 模型)
 # tensorrt-cu12:          TensorRT 核心库 (CUDA 12.x 版本)
@@ -79,23 +81,26 @@ RUN pip install --no-cache-dir \
 # tensorrt-dispatch-cu12: 版本分发器 (自动选择正确的 TRT 版本)
 # 注意: 这些包仅提供 TensorRT 的 Python 绑定，不含 C++ 头文件
 RUN pip install --no-cache-dir \
-    tensorrt-cu12 tensorrt-lean-cu12 tensorrt-dispatch-cu12
+    tensorrt-cu12 tensorrt-lean-cu12 tensorrt-dispatch-cu12 \
+    -i https://mirrors.aliyun.com/pypi/simple/
 
 # 安装其余依赖 (含 FastAPI / uvicorn / OpenCV 等)
 # COPY 先复制依赖文件，再 RUN 安装 —— 这样只要 requirements-docker.txt 没变，
 # 这一层就会被缓存，即使业务代码改了也不需要重新安装依赖
 COPY requirements-docker.txt .
-RUN pip install --no-cache-dir -r requirements-docker.txt
+RUN pip install --no-cache-dir -r requirements-docker.txt \
+    -i https://mirrors.aliyun.com/pypi/simple/
 
 # ------ Stage 3: 安装 ultralytics 源码 ------
 # ultralytics (YOLOv8) 以源码方式安装：
-# 1. 复制 pyproject.toml (包含包的元信息和依赖声明)
+# 1. 复制 pyproject.toml (包含包的元信息 and 依赖声明)
 # 2. 复制 ultralytics/ 源码目录
 # 3. pip install . 以"可编辑"方式安装到 Python 环境
 # 为什么不直接 pip install ultralytics？因为我们使用的是本地修改过的版本
 COPY pyproject.toml .
 COPY ultralytics/ ./ultralytics/
-RUN pip install --no-cache-dir .
+RUN pip install --no-cache-dir . \
+    -i https://mirrors.aliyun.com/pypi/simple/
 
 # ------ Stage 4: 复制推理脚本和模型 ------
 # 这三个 .py 文件是推理服务的核心业务代码：
