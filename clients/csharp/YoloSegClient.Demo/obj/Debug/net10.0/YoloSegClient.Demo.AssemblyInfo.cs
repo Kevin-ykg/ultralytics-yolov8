@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("YoloSegClient.Demo")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+00fea9dc3e6df1fc758e0b995553d0ca97ebc8af")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bbf64c4b3403593578a6314e0e807ab38a19a3d6")]
 [assembly: System.Reflection.AssemblyProductAttribute("YoloSegClient.Demo")]
 [assembly: System.Reflection.AssemblyTitleAttribute("YoloSegClient.Demo")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyDescriptionAttribute("YOLOv8 实例分割推理客户端，通过 HTTP 调用 Docker 容器中的推理服务")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+00fea9dc3e6df1fc758e0b995553d0ca97ebc8af")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bbf64c4b3403593578a6314e0e807ab38a19a3d6")]
 [assembly: System.Reflection.AssemblyProductAttribute("YoloSegClient")]
 [assembly: System.Reflection.AssemblyTitleAttribute("YoloSegClient")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

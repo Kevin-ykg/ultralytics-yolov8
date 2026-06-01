@@ -282,6 +282,8 @@ def main():
     # 准备测试图像
     if args.image and os.path.isfile(args.image):
         test_image = cv2.imread(args.image)
+        if test_image is None:
+            parser.error(f"无法读取图像，请检查路径: {args.image}")
         logger.info("测试图像: %s (%dx%d)", args.image, test_image.shape[1], test_image.shape[0])
     else:
         # 生成随机测试图像 (与模型输入尺寸一致)
