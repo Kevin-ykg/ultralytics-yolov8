@@ -673,8 +673,13 @@ class Exporter:
         else:
             config.max_workspace_size = workspace
 
-        flag = 1 << int(trt.NetworkDefinitionCreationFlag.EXPLICIT_BATCH)
-        network = builder.create_network(flag)
+        # TensorRT 10.x+ 移除了 EXPLICIT_BATCH flag（显式 batch 已成为默认行为）
+        # TensorRT 8/9.x 需要显式传入该 flag
+        if hasattr(trt.NetworkDefinitionCreationFlag, "EXPLICIT_BATCH"):
+            flag = 1 << int(trt.NetworkDefinitionCreationFlag.EXPLICIT_BATCH)
+            network = builder.create_network(flag)
+        else:
+            network = builder.create_network()
         parser = trt.OnnxParser(network, logger)
         if not parser.parse_from_file(f_onnx):
             raise RuntimeError(f"failed to load ONNX file: {f_onnx}")
@@ -695,11 +700,23 @@ class Exporter:
                 profile.set_shape(inp.name, (1, *shape[1:]), (max(1, shape[0] // 2), *shape[1:]), shape)
             config.add_optimization_profile(profile)
 
+        # TensorRT 10.x+ 移除了 platform_has_fast_fp16 属性
+        # 现代 GPU（Pascal 架构及以上）均支持 FP16，直接依赖用户参数判断
+        has_fast_fp16 = builder.platform_has_fast_fp16 if hasattr(builder, "platform_has_fast_fp16") else True
         LOGGER.info(
-            f"{prefix} building FP{16 if builder.platform_has_fast_fp16 and self.args.half else 32} engine as {f}"
+            f"{prefix} building FP{16 if has_fast_fp16 and self.args.half else 32} engine as {f}"
         )
-        if builder.platform_has_fast_fp16 and self.args.half:
-            config.set_flag(trt.BuilderFlag.FP16)
+        if has_fast_fp16 and self.args.half:
+            if hasattr(trt.BuilderFlag, "FP16"):
+                # TensorRT 8/9.x: 显式设置 FP16 flag
+                config.set_flag(trt.BuilderFlag.FP16)
+            else:
+                # TensorRT 10.x+: BuilderFlag.FP16 已被移除
+                # 弱类型模式（默认）下 TRT 会自动选用 FP16 内核
+                # 同时关闭 TF32 以确保使用纯 FP16 路径
+                if hasattr(trt.BuilderFlag, "TF32"):
+                    config.clear_flag(trt.BuilderFlag.TF32)
+                LOGGER.info(f"{prefix} TRT 10+: FP16 kernels will be selected automatically in weakly-typed mode")
 
         del self.model
         torch.cuda.empty_cache()

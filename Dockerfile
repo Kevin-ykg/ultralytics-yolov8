@@ -33,53 +33,42 @@
 # 这样修改代码后重新构建只需重建最后几层，大大加快构建速度。
 # ============================================================================
 
-# ------ Stage 1: 基础环境 (CUDA + Python) ------
-# FROM 指定基础镜像。这里使用 NVIDIA 官方的 CUDA 运行时镜像：
-#   - cuda:12.4.1    → CUDA 版本，需与宿主机 GPU 驱动兼容
-#   - cudnn          → 包含 cuDNN 库，PyTorch GPU 推理必需
-#   - runtime        → 仅包含运行时库（比 devel 小很多），推理够用
-#   - ubuntu22.04    → 基础 OS
-# AS base 给这个阶段命名（虽然当前只有一个阶段，但保留便于未来多阶段构建）
-FROM nvidia/cuda:12.4.1-cudnn-runtime-ubuntu22.04 AS base
+# ------ Stage 1: 基础环境 (CUDA + Python + PyTorch) ------
+# 使用 PyTorch 官方 Docker Hub 镜像（国内 CDN 覆盖好，已内置）：
+#   - PyTorch 2.5.1
+#   - torchvision 0.20.1
+#   - CUDA 12.4 + cuDNN 9
+#   - Python 3.11 (conda 环境，/opt/conda/bin/python)
+# 好处: 不需要 pip 下载任何 PyTorch 包，彻底避开哈希验证失败
+FROM pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime AS base
 
 # 禁止 apt 交互式提示（容器构建时无法手动输入）
 ENV DEBIAN_FRONTEND=noninteractive
 
-# 安装 Python 3.10 和系统依赖
-# --no-install-recommends: 不安装推荐包，减小镜像体积
-# libgl1:       OpenCV 的 GUI 后端依赖（即使 headless 版也需要）
+# 补装 OpenCV 所需的系统库（pytorch/pytorch 镜像已含 Python/pip，无需另安装）
+# libgl1:       OpenCV 的 GUI 后端依赖
 # libglib2.0-0: OpenCV 依赖的 GLib 库
-# rm -rf /var/lib/apt/lists/*: 清理 apt 缓存，减小镜像体积
-# ln -sf: 创建 python → python3.10 的软链接，方便直接用 `python` 命令
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    python3.10 \
-    python3.10-venv \
-    python3-pip \
     libgl1 \
     libglib2.0-0 \
-    && rm -rf /var/lib/apt/lists/* \
-    && ln -sf /usr/bin/python3.10 /usr/bin/python
+    && rm -rf /var/lib/apt/lists/*
 
 # ------ Stage 2: 安装 Python 依赖 ------
 # WORKDIR 设置后续命令的工作目录（不存在会自动创建）
 # 容器内所有业务文件都放在 /app 下
 WORKDIR /app
 
-# 先安装 PyTorch (单独一步，因为 PyTorch 体积大且版本稳定，利于 Docker 层缓存)
-# --index-url: 指定 PyTorch 的 CUDA 12.4 专用索引，确保安装 GPU 版本
-# --no-cache-dir: 不缓存下载的包，减小镜像体积
-# 注意: torchvision 也一起安装，因为 tiled_inference.py 用到了 torchvision.ops.nms
-RUN pip install --no-cache-dir \
-    torch torchvision \
-    --index-url https://download.pytorch.org/whl/cu124
+# PyTorch 已由基础镜像预装，无需安装
+# 预装版本: torch 2.5.1 + torchvision 0.20.1 + CUDA 12.4
+# 验证: python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
 
-# 安装 TensorRT Python 运行时 (用于加载和执行 .engine 模型)
-# tensorrt-cu12:          TensorRT 核心库 (CUDA 12.x 版本)
-# tensorrt-lean-cu12:     精简运行时 (仅推理，不含构建器，体积更小)
-# tensorrt-dispatch-cu12: 版本分发器 (自动选择正确的 TRT 版本)
-# 注意: 这些包仅提供 TensorRT 的 Python 绑定，不含 C++ 头文件
-RUN pip install --no-cache-dir \
-    tensorrt-cu12 tensorrt-lean-cu12 tensorrt-dispatch-cu12
+# 注意: 不在 Docker 里安装 TensorRT Python 包，原因如下：
+# 1. .engine 文件与『GPU型号 + 操作系统 + TRT版本』三者绑定。
+#    Windows 上导出的 .engine 在 Linux Docker 容器内无法运行，安装 TRT 无意义。
+# 2. TRT 的 pip 包 (tensorrt-cu12-libs) 从 pypi.nvidia.com 下载大文件，
+#    局域网络代理会导致哈希验证失败无法安装。
+# 如需在容器内导出 .engine，可在容器启动后手动安装：
+#   docker exec -it yolo-server pip install tensorrt-cu12 --extra-index-url https://pypi.nvidia.com/
 
 # 安装其余依赖 (含 FastAPI / uvicorn / OpenCV 等)
 # COPY 先复制依赖文件，再 RUN 安装 —— 这样只要 requirements-docker.txt 没变，

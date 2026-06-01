@@ -24,7 +24,7 @@ ultralytics 的 model.export() 内部自动完成上述三步，用户无需手�
 
 【使用方式】
     # 本地导出 (需有 NVIDIA GPU + TensorRT)
-    python export_tensorrt.py --model best_seg_m.pt --half
+    python export_tensorrt.py --model yolov8n-seg.pt --half
 
     # Docker 容器内导出 (推荐，保证环境一致)
     docker run -it --gpus all -v $(pwd):/workspace yolov8-seg-service bash
