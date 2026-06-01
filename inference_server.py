@@ -136,7 +136,16 @@ async def lifespan(app: FastAPI):
     global _service
 
     # 从环境变量读取配置 (Dockerfile 中定义了默认值)
-    model_path = os.getenv("YOLO_MODEL", "./yolov8n-seg.pt")  # 模型路径
+    model_path = os.getenv("YOLO_MODEL")
+    if not model_path:
+        # 优先检测并使用容器内动态映射的默认模型文件，保留文件后缀以供 Ultralytics 识别后端
+        if os.path.exists("./model.engine"):
+            model_path = "./model.engine"
+        elif os.path.exists("./model.pt"):
+            model_path = "./model.pt"
+        else:
+            model_path = "./yolov8n-seg.pt"
+
     device = os.getenv("YOLO_DEVICE", None) or None            # 设备 ("" → None → 自动)
     conf = float(os.getenv("YOLO_CONF", "0.25"))               # 默认置信度阈值
     iou = float(os.getenv("YOLO_IOU", "0.7"))                  # 默认 NMS IoU 阈值
