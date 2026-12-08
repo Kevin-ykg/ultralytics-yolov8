@@ -98,19 +98,19 @@ import ultralytics.data.utils as ultralytics_data_utils
 
 
 
-#模型导出
-# Load a model
-model = YOLO('./yolov8n-seg.pt')  # load an official model
-# #model = YOLO('path/to/best.pt')  # load a custom trained model
+# #模型导出
+# # Load a model
+# model = YOLO('./yolov8n-seg.pt')  # load an official model
+# # #model = YOLO('path/to/best.pt')  # load a custom trained model
 
-# # 导出 ONNX，固定 batch=4
-model.export(
-    format="onnx",
-    imgsz=512,
-    batch=6,          # 关键：固定 batch
-    dynamic=False,    # 关闭动态 batch
-    opset=13
-)
+# # # 导出 ONNX，固定 batch=4
+# model.export(
+#     format="onnx",
+#     imgsz=512,
+#     batch=6,          # 关键：固定 batch
+#     dynamic=False,    # 关闭动态 batch
+#     opset=13
+# )
 
 
 
@@ -119,9 +119,9 @@ model.export(
 #模型训练
 #load a model,二选一
 # model = YOLO("yolov8n-seg.pt")
-# model = YOLO("./ultralytics/cfg/models/v8/yolov8s-seg-CBAM.yaml")
+model = YOLO("./ultralytics/cfg/models/v8/yolov8m-seg-CBAM.yaml")
 # train the model,workers在windows中有冲突，需要设置为0
-# model.train(cfg="ultralytics/cfg/default.yaml")
+model.train(cfg="ultralytics/cfg/default.yaml")
 
 
 

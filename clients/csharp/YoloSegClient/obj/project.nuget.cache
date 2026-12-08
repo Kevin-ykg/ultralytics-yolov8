@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "JyNkmSLBB9Q=",
+  "dgSpecHash": "816ez8RkR5Q=",
   "success": true,
-  "projectFilePath": "D:\\Machine Vision Learning\\深度学习\\YOLO系列资料整理\\ultralytics-yolov8\\clients\\csharp\\YoloSegClient\\YoloSegClient.csproj",
+  "projectFilePath": "D:\\Machine Vision Learning\\AI\\ultralytics-yolov8\\clients\\csharp\\YoloSegClient\\YoloSegClient.csproj",
   "expectedPackageFiles": [],
   "logs": []
 }

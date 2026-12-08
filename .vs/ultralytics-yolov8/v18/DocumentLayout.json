@@ -1,0 +1,58 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Machine Vision Learning\\AI\\ultralytics-yolov8\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{654804F7-B183-3BF6-D367-B6B727E4DA30}|clients\\csharp\\YoloSegClient.Demo\\YoloSegClient.Demo.csproj|d:\\machine vision learning\\ai\\ultralytics-yolov8\\clients\\csharp\\yolosegclient.demo\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{654804F7-B183-3BF6-D367-B6B727E4DA30}|clients\\csharp\\YoloSegClient.Demo\\YoloSegClient.Demo.csproj|solutionrelative:clients\\csharp\\yolosegclient.demo\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3602590D-21FE-1E58-BDB7-2EFC9C86A0E7}|clients\\csharp\\YoloSegClient\\YoloSegClient.csproj|d:\\machine vision learning\\ai\\ultralytics-yolov8\\clients\\csharp\\yolosegclient\\yolosegclient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3602590D-21FE-1E58-BDB7-2EFC9C86A0E7}|clients\\csharp\\YoloSegClient\\YoloSegClient.csproj|solutionrelative:clients\\csharp\\yolosegclient\\yolosegclient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\Machine Vision Learning\\AI\\ultralytics-yolov8\\clients\\csharp\\YoloSegClient.Demo\\Program.cs",
+              "RelativeDocumentMoniker": "clients\\csharp\\YoloSegClient.Demo\\Program.cs",
+              "ToolTip": "D:\\Machine Vision Learning\\AI\\ultralytics-yolov8\\clients\\csharp\\YoloSegClient.Demo\\Program.cs",
+              "RelativeToolTip": "clients\\csharp\\YoloSegClient.Demo\\Program.cs",
+              "ViewState": "AgIAAGwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-04T09:07:38.038Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "YoloSegClient.cs",
+              "DocumentMoniker": "D:\\Machine Vision Learning\\AI\\ultralytics-yolov8\\clients\\csharp\\YoloSegClient\\YoloSegClient.cs",
+              "RelativeDocumentMoniker": "clients\\csharp\\YoloSegClient\\YoloSegClient.cs",
+              "ToolTip": "D:\\Machine Vision Learning\\AI\\ultralytics-yolov8\\clients\\csharp\\YoloSegClient\\YoloSegClient.cs",
+              "RelativeToolTip": "clients\\csharp\\YoloSegClient\\YoloSegClient.cs",
+              "ViewState": "AgIAAPwAAAAAAAAAAAAqwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-04T09:07:20.815Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

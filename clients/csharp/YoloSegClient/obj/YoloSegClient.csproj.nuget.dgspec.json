@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "D:\\Machine Vision Learning\\深度学习\\YOLO系列资料整理\\ultralytics-yolov8\\clients\\csharp\\YoloSegClient\\YoloSegClient.csproj": {}
+    "D:\\Machine Vision Learning\\AI\\ultralytics-yolov8\\clients\\csharp\\YoloSegClient\\YoloSegClient.csproj": {}
   },
   "projects": {
-    "D:\\Machine Vision Learning\\深度学习\\YOLO系列资料整理\\ultralytics-yolov8\\clients\\csharp\\YoloSegClient\\YoloSegClient.csproj": {
+    "D:\\Machine Vision Learning\\AI\\ultralytics-yolov8\\clients\\csharp\\YoloSegClient\\YoloSegClient.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Machine Vision Learning\\深度学习\\YOLO系列资料整理\\ultralytics-yolov8\\clients\\csharp\\YoloSegClient\\YoloSegClient.csproj",
+        "projectUniqueName": "D:\\Machine Vision Learning\\AI\\ultralytics-yolov8\\clients\\csharp\\YoloSegClient\\YoloSegClient.csproj",
         "projectName": "YoloSegClient",
-        "projectPath": "D:\\Machine Vision Learning\\深度学习\\YOLO系列资料整理\\ultralytics-yolov8\\clients\\csharp\\YoloSegClient\\YoloSegClient.csproj",
+        "projectPath": "D:\\Machine Vision Learning\\AI\\ultralytics-yolov8\\clients\\csharp\\YoloSegClient\\YoloSegClient.csproj",
         "packagesPath": "C:\\Users\\EDY\\.nuget\\packages\\",
-        "outputPath": "D:\\Machine Vision Learning\\深度学习\\YOLO系列资料整理\\ultralytics-yolov8\\clients\\csharp\\YoloSegClient\\obj\\",
+        "outputPath": "D:\\Machine Vision Learning\\AI\\ultralytics-yolov8\\clients\\csharp\\YoloSegClient\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\EDY\\AppData\\Roaming\\NuGet\\NuGet.Config",
@@ -41,7 +41,7 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.300"
+        "SdkAnalysisLevel": "10.0.400"
       },
       "frameworks": {
         "net10.0": {
@@ -63,7 +63,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.300/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.401/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",
