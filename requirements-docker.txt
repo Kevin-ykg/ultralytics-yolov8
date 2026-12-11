@@ -15,7 +15,7 @@
 numpy>=1.22.2            # 数值计算基础库
 opencv-python-headless>=4.6.0  # OpenCV (无 GUI 版本，容器内不需要显示窗口)
 pillow>=7.1.2            # PIL 图像处理 (ultralytics 内部使用)
-pyyaml>=5.3.1            # YAML 配置文件解析 (模型配置)
+pyyaml>=6.0.3            # YAML 配置文件解析 (模型配置)
 requests>=2.23.0         # HTTP 请求库 (ultralytics 的模型下载等)
 scipy>=1.4.1             # 科学计算 (部分后处理使用)
 tqdm>=4.64.0             # 进度条显示
